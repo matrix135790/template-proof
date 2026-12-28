@@ -1,0 +1,34 @@
+{
+  "name": "project-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A starting point for client projects: one page, one test, and the checks that keep it honest.",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "playwright test",
+    "test:site": "npm run build && playwright test -c playwright.site.config.js",
+    "build": "node scripts/build.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "secrets": "gitleaks detect --source . --config .gitleaks.toml --redact --verbose",
+    "lighthouse": "lighthouse http://127.0.0.1:4173/ --form-factor=mobile --screenEmulation.mobile --only-categories=performance,accessibility,best-practices --chrome-flags=\"--headless=new --no-sandbox --disable-dev-shm-usage\" --output=json --output=html --output-path=./lighthouse-report --quiet",
+    "lighthouse:ci": "lhci autorun; status=$?; node scripts/lighthouse-scores.js; exit $status",
+    "lighthouse:scores": "node scripts/lighthouse-scores.js",
+    "labels": "bash scripts/setup-labels.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-minifier-terser": "7.2.0",
+    "lighthouse": "13.9.1",
+    "marked": "18.4.4",
+    "prettier": "3.10.3"
+  }
+}

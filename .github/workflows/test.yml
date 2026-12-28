@@ -1,0 +1,44 @@
+name: test
+
+# Every change is tested before it can be merged: the page is driven in a real browser at two phone
+# sizes, the same tests run again against the minified build, the accessibility scan runs with them,
+# and the formatting is checked.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run the tests on the sources
+        run: npm test
+      - name: Build the published site
+        run: npm run build
+      - name: Run the same tests against the built site
+        run: npx playwright test -c playwright.site.config.js
+      - name: Check the formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

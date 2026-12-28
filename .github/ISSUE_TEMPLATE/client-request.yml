@@ -1,0 +1,63 @@
+name: Client request
+description: Something the client asked for. One issue per request, in their words.
+title: '[Client] '
+labels: ['client-request', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the request down in the client's own words before anything else. If the wording is
+        unclear, say so here instead of guessing: the reply that asks is cheaper than the work that
+        has to be redone.
+  - type: textarea
+    id: asked
+    attributes:
+      label: What was asked for
+      description: The client's words, as they said them (message, call, email).
+      placeholder: '"Can the report show the total in bold at the top?"'
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who asked
+      description: Name and company, and how it arrived (WhatsApp, email, call).
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What "done" looks like
+      description: The result the client will see, in one or two sentences. This becomes the check.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When it is needed
+      description: The date agreed, and what it is for. Leave empty if no date was agreed.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What part of the work
+      options:
+        - A screen or a flow
+        - Data or storage
+        - Wording or content
+        - Design or layout
+        - Speed, accessibility or security
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Links, screenshots, what was tried, what is out of scope.
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Before this closes
+      options:
+        - label: The definition of done in DEFINITION-OF-DONE.md holds, and the client has seen it.
+          required: false

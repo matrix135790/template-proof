@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>Project name</title>
+    <meta
+      name="description"
+      content="A starting point for client projects: one page, one test, and the checks that keep it honest."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #111827;
+        --paper: #ffffff;
+        --muted: #4b5563;
+        --line: #d1d5db;
+        --accent: #1d4ed8;
+        --accent-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f9fafb;
+          --paper: #0b1220;
+          --muted: #cbd5e1;
+          --line: #374151;
+          --accent: #93c5fd;
+          --accent-ink: #0b1220;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      .wrap {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        padding-bottom: 1rem;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 2rem 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.125rem;
+        margin: 2rem 0 0.5rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        margin-top: 1.5rem;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border: 0;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .count {
+        font-size: 2.5rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+        padding-top: 1rem;
+        font-size: 0.875rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><span class="brand">Project name</span></div>
+    </header>
+
+    <main class="wrap">
+      <h1>Project name</h1>
+      <p>
+        This is the starting page for a project built from the template. Replace it with the
+        client's first screen, and keep the checks passing while you do.
+      </p>
+
+      <section class="card" aria-labelledby="demo">
+        <h2 id="demo">Something to test</h2>
+        <p>
+          One button, one number, so the tests and the accessibility scan have something real to
+          check. Delete it once the app has a screen of its own.
+        </p>
+        <p class="count"><output id="count" aria-live="polite">0</output></p>
+        <button id="add" type="button">Add one</button>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>
+        Built from <a href="https://github.com/matrix135790/project-template">project-template</a>.
+        <a href="/GUIDE.html">Guide</a> ·
+        <a href="/DEFINITION-OF-DONE.html">Definition of done</a> ·
+        <a href="/PRIVACY.html">Privacy</a> · <a href="/TERMS.html">Terms</a>
+      </p>
+    </footer>
+
+    <script>
+      // The demo only: the count lives in memory, so a reload starts again at zero.
+      var count = 0;
+      var out = document.getElementById('count');
+      document.getElementById('add').addEventListener('click', function () {
+        count += 1;
+        out.textContent = String(count);
+      });
+    </script>
+  </body>
+</html>

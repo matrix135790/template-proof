@@ -1,0 +1,36 @@
+name: lighthouse
+
+# A change that makes the site slower, heavier or less accessible cannot merge: this audits the
+# built site on a phone profile and fails when the scores drop below the thresholds in
+# lighthouserc.json. It runs against _site, so it needs no published site and no secret.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the published site
+        run: npm run build
+      - name: Audit it on a phone and check the scores
+        run: npm run lighthouse:ci
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: lighthouse-reports
+          retention-days: 7

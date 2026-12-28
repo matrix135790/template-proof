@@ -1,0 +1,6 @@
+package-lock.json
+node_modules/
+_site/
+lighthouse-reports/
+playwright-report/
+test-results/

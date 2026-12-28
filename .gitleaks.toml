@@ -1,0 +1,18 @@
+# gitleaks: the default rules, with an allowlist you add to deliberately.
+#
+# The default rule set catches credentials in the history: API keys, tokens, private keys. When a
+# finding is genuinely not a secret, allowlist that exact string here, anchored to it and nothing
+# else, and say why. Never widen the rule set to make a scan pass.
+#
+# A project that keeps values in the browser's localStorage often needs one entry: a line such as
+# `var KEY='app.v1'` reads to the generic-api-key rule as a key being assigned to a variable named
+# KEY. Allowlist the exact storage key, not the pattern.
+[extend]
+useDefault = true
+
+# [[allowlists]]
+# description = "localStorage key names the app stores its own data under, not secrets"
+# regexTarget = "secret"
+# regexes = [
+#   '''^app\.v[12]$''',
+# ]

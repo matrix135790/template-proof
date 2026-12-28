@@ -1,0 +1,57 @@
+name: Bug
+description: Something is broken. One issue per bug.
+title: '[Bug] '
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A bug report is only useful if someone else can see the same thing. Say what you did, what
+        happened, and what should have happened instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, starting from opening the page.
+      placeholder: |
+        1. Open the page on a phone
+        2. Tap "Add one" twice
+        3. Reload
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The address, and the device and browser (for example iPhone 13, Safari).
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad
+      options:
+        - Blocks the work, nothing can be done
+        - Wrong result that someone might not notice
+        - Annoying but workable
+        - Cosmetic
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, logs, links
+      description: Paste or drag them in. Do not paste passwords, keys or client data.

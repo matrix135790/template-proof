@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How work is done here
+    url: https://github.com/matrix135790/project-template/blob/main/GUIDE.md
+    about: Running the project, the checks, and what to do when one fails.
+  - name: What must be true before anything ships
+    url: https://github.com/matrix135790/project-template/blob/main/DEFINITION-OF-DONE.md
+    about: Read this before calling work finished.
